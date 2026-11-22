@@ -1,0 +1,27 @@
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# Angular / Node (frontend, later)
+node_modules/
+dist/
+.angular/
+
+# OS / Office temp files
+.DS_Store
+Thumbs.db
+~$*
+~WRL*.tmp
+
+# Local secrets
+.env
