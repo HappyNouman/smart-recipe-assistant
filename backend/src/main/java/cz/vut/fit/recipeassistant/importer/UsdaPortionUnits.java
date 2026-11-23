@@ -28,9 +28,15 @@ final class UsdaPortionUnits {
 		rule("gallons?", "gallon");
 		rule("slices?", "slice");
 		rule("pieces?", "piece");
-		rule("small", "small");
-		rule("medium", "medium");
-		rule("large", "large");
+		rule("extra small", "small");
+		rule("extra large", "large");
+		// Some foods name themselves before the size: "Potato large (3" to 4-1/4" dia)".
+		rule("(?:potato |onion |tomato |banana |apple |egg )?small", "small");
+		rule("(?:potato |onion |tomato |banana |apple |egg )?medium", "medium");
+		rule("(?:potato |onion |tomato |banana |apple |egg )?large", "large");
+		// One whole item, described by what it is: "fruit (2" dia)", "pepper", "breast".
+		rule("fruit|pepper|whole|each|item|unit|fillet|breast|thigh|drumstick|leg|wing|ear|link|patty"
+				+ "|bulb|avocado|plum tomato|italian tomato|cherry", "piece");
 		rule("cloves?", "clove");
 		rule("sticks?", "stick");
 		rule("cans?", "can");

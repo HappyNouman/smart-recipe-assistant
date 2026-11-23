@@ -20,6 +20,11 @@ class UsdaPortionUnitsTests {
 			slice, thin                    | slice
 			clove                          | clove
 			pkg (10 oz)                    | package
+			Potato medium (2-1/4" dia)     | medium
+			extra large (9" or longer)     | large
+			fruit (2-1/8" dia)             | piece
+			pepper                         | piece
+			strip large (3" long)          | NULL
 			oz                             | NULL
 			lb                             | NULL
 			serving                        | NULL

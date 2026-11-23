@@ -1,0 +1,290 @@
+# Ingredient names used in recipes, mapped to the USDA SR Legacy food they mean.
+#
+# Format:  USDA food name | name; other name; ...
+# Names are compared after parsing (lower case, plural "s" removed, preparation words removed),
+# so "2 cups chopped onions" finds "onion". The list was built from the most frequent names
+# in the imported recipes. When a recipe does not say which kind (e.g. "milk"), the most common
+# kind is chosen (whole milk, salted butter, all-purpose flour).
+
+# --- Basics ---
+Salt, table | salt; kosher salt; sea salt; table salt; coarse salt; salt and pepper; salt & pepper; salt & ground black pepper; salt and ground black pepper; salt and black pepper; coarse sea salt; seasoning salt; seasoned salt
+Water, bottled, generic | water; boiling water; cold water; warm water; hot water; ice water; lukewarm water; ice cube; ice
+Sugars, granulated | sugar; granulated sugar; white sugar; caster sugar; superfine sugar; castor sugar
+Sugars, brown | brown sugar; light brown sugar; dark brown sugar; golden brown sugar; packed brown sugar
+Sugars, powdered | powdered sugar; confectioners' sugar; confectioners sugar; icing sugar; confectioner's sugar
+Honey | honey
+Syrups, maple | maple syrup; pure maple syrup
+Molasses | molasses
+Syrups, corn, light | corn syrup; light corn syrup
+Vanilla extract | vanilla; vanilla extract; pure vanilla extract
+Cornstarch | cornstarch; corn starch; cornflour
+Leavening agents, baking powder, double-acting, sodium aluminum sulfate | baking powder
+Leavening agents, baking soda | baking soda; bicarbonate of soda
+Leavening agents, cream of tartar | cream of tartar
+Leavening agents, yeast, baker's, active dry | yeast; active dry yeast; dry yeast; instant yeast
+
+# --- Flour, grains, bread, pasta ---
+Wheat flour, white, all-purpose, enriched, bleached | flour; all-purpose flour; all purpose flour; plain flour; white flour; unbleached all-purpose flour; unbleached flour
+Wheat flour, white, all-purpose, self-rising, enriched | self-rising flour; self raising flour
+Wheat flour, white, bread, enriched | bread flour
+Wheat flour, white, cake, enriched | cake flour
+Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program) | whole wheat flour; wholemeal flour
+Cornmeal, degermed, enriched, yellow | cornmeal; yellow cornmeal
+Oats (Includes foods for USDA's Food Distribution Program) | oat; oats; rolled oats; old-fashioned oats; quick oats; old fashioned oats; quick-cooking oats
+Rice, white, long-grain, regular, raw, enriched | rice; white rice; long grain rice; long-grain rice; uncooked rice; long grain white rice; basmati rice; jasmine rice
+Rice, white, long-grain, regular, enriched, cooked | cooked rice; cooked white rice
+Pasta, dry, enriched | pasta; spaghetti; penne pasta; macaroni; elbow macaroni; linguine; fettuccine; penne; lasagna noodles; egg noodles; noodles; angel hair pasta; rotini
+Bread, crumbs, dry, grated, plain | breadcrumbs; bread crumbs; dry breadcrumbs; dry bread crumbs; panko breadcrumbs; panko; fine dry breadcrumbs
+Bread, crumbs, dry, grated, seasoned | seasoned breadcrumbs; italian seasoned breadcrumbs; seasoned bread crumbs
+Bread, white, commercially prepared (includes soft bread crumbs) | bread; white bread; french bread; italian bread; stale bread; sandwich bread
+Bread, whole-wheat, commercially prepared | whole wheat bread
+Tortillas, ready-to-bake or -fry, flour, shelf stable | flour tortillas; flour tortilla; tortillas; tortilla; whole wheat tortillas
+Tortillas, ready-to-bake or -fry, corn | corn tortillas; corn tortilla
+
+# --- Fats and oils ---
+Butter, salted | butter; salted butter; margarine or butter
+Butter, without salt | unsalted butter; sweet butter
+Margarine, 80% fat, stick, includes regular and hydrogenated corn and soybean oils | margarine
+Oil, olive, salad or cooking | olive oil; extra virgin olive oil; extra-virgin olive oil; light olive oil; virgin olive oil
+Oil, soybean, salad or cooking | vegetable oil; oil; cooking oil; salad oil
+Oil, canola | canola oil
+Oil, sesame, salad or cooking | sesame oil; toasted sesame oil; dark sesame oil
+Oil, peanut, salad or cooking | peanut oil
+Oil, corn, industrial and retail, all purpose salad or cooking | corn oil
+Lard | lard
+Shortening frying (heavy duty), soybean (hydrogenated), linoleic (less than 1%) | shortening; vegetable shortening; crisco
+
+# --- Eggs and dairy ---
+Egg, whole, raw, fresh | egg; eggs; large egg; whole egg; beaten egg
+Egg, yolk, raw, fresh | egg yolk; egg yolks; yolk
+Egg, white, raw, fresh | egg white; egg whites
+Milk, whole, 3.25% milkfat, with added vitamin D | milk; whole milk; warm milk; scalded milk
+Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D | low-fat milk; lowfat milk; 1% milk; low fat milk
+Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D | 2% milk; reduced-fat milk
+Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim) | skim milk; nonfat milk; fat-free milk; fat free milk
+Milk, buttermilk, fluid, cultured, lowfat | buttermilk; low-fat buttermilk
+Milk, canned, evaporated, with added vitamin D and without added vitamin A | evaporated milk
+Milk, canned, condensed, sweetened | sweetened condensed milk; condensed milk
+Cream, fluid, heavy whipping | heavy cream; whipping cream; heavy whipping cream; double cream; cream
+Cream, fluid, light (coffee cream or table cream) | light cream; single cream
+Cream, fluid, half and half | half-and-half; half and half; half-and-half cream
+Cream, sour, cultured | sour cream; light sour cream
+Cheese, cream | cream cheese; light cream cheese
+Cheese, parmesan, grated | parmesan cheese; parmesan; grated parmesan cheese; parmigiano-reggiano cheese; parmigiano-reggiano; romano cheese; pecorino romano cheese; parmesan cheese grated
+Cheese, cheddar (Includes foods for USDA's Food Distribution Program) | cheddar cheese; cheddar; sharp cheddar cheese; shredded cheddar cheese; cheese; mild cheddar cheese; extra sharp cheddar cheese; low-fat cheddar cheese
+Cheese, mozzarella, low moisture, part-skim | mozzarella cheese; mozzarella; part-skim mozzarella cheese; shredded mozzarella cheese
+Cheese, monterey | monterey jack cheese; monterey jack; pepper jack cheese; jack cheese
+Cheese, swiss | swiss cheese
+Cheese, feta | feta cheese; feta
+Cheese, ricotta, whole milk | ricotta cheese; ricotta
+Cheese, cottage, creamed, large or small curd | cottage cheese
+Cheese, blue | blue cheese
+Cheese, provolone | provolone cheese
+Yogurt, plain, whole milk | plain yogurt; yogurt; natural yogurt; balkan style yogurt
+Yogurt, Greek, plain, whole milk | greek yogurt; plain greek yogurt
+
+# --- Vegetables ---
+Onions, raw | onion; onions; yellow onion; white onion; red onion; sweet onion; large onion; spanish onion; vidalia onion; brown onion
+Onions, spring or scallions (includes tops and bulb), raw | green onion; green onions; scallion; scallions; spring onion; spring onions
+Shallots, raw | shallot; shallots
+Leeks, (bulb and lower leaf-portion), raw | leek; leeks
+Garlic, raw | garlic; garlic clove; garlic cloves; clove garlic; cloves garlic; minced garlic; large garlic cloves; fresh garlic
+Tomatoes, red, ripe, raw, year round average | tomato; tomatoes; plum tomatoes; roma tomatoes; cherry tomatoes; ripe tomatoes; grape tomatoes; large tomato
+Tomatoes, red, ripe, canned, packed in tomato juice | diced tomatoes; canned tomatoes; crushed tomatoes; whole tomatoes; stewed tomatoes; tinned tomatoes
+Tomato products, canned, sauce | tomato sauce
+Tomato products, canned, puree, without salt added | tomato puree; tomato passata; passata
+Celery, raw | celery; celery ribs; celery stalks; celery rib; celery stalk
+Carrots, raw | carrot; carrots; baby carrots; large carrot
+Potatoes, flesh and skin, raw | potato; potatoes; russet potatoes; red potatoes; baking potatoes; new potatoes; yukon gold potatoes; large potatoes
+Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | sweet potato; sweet potatoes; yam
+Peppers, sweet, red, raw | red bell pepper; red bell peppers; red pepper; red peppers; bell pepper; bell peppers; yellow bell pepper; orange bell pepper; sweet red pepper; red capsicum
+Peppers, sweet, green, raw | green bell pepper; green pepper; green peppers; green bell peppers; capsicum
+Peppers, jalapeno, raw | jalapeno pepper; jalapeno; jalapeno peppers; jalapenos; jalapeño; jalapeño pepper
+Peppers, serrano, raw | serrano pepper; serrano chilies; serrano chiles
+Peppers, hot chili, red, raw | chili; chilies; red chili; red chilies; chili pepper; chilli; red chilli; fresh red chili; hot pepper
+Peppers, hot chili, green, raw | green chili; green chilies; green chiles; poblano pepper; poblano peppers
+Mushrooms, white, raw | mushroom; mushrooms; button mushrooms; white mushrooms; sliced mushrooms; cremini mushrooms; baby bella mushrooms
+Squash, summer, zucchini, includes skin, raw | zucchini; courgette; courgettes; zucchinis
+Squash, winter, butternut, raw | butternut squash
+Spinach, raw | spinach; baby spinach; spinach leaves; fresh spinach
+Kale, raw | kale
+Broccoli, raw | broccoli; broccoli florets
+Cauliflower, raw | cauliflower; cauliflower florets
+Cabbage, raw | cabbage; green cabbage; red cabbage
+Lettuce, cos or romaine, raw | lettuce; romaine lettuce; lettuce leaves; mixed greens
+Lettuce, iceberg (includes crisphead types), raw | iceberg lettuce
+Cucumber, with peel, raw | cucumber; cucumbers; english cucumber
+Eggplant, raw | eggplant; aubergine
+Asparagus, raw | asparagus
+Corn, sweet, yellow, raw | corn; corn kernels; frozen corn; sweet corn; whole kernel corn
+Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program) | peas; frozen peas; green peas
+Beans, snap, green, raw | green beans; string beans; fresh green beans
+Avocados, raw, all commercial varieties | avocado; avocados; ripe avocado
+Beets, raw | beet; beets
+Ginger root, raw | ginger; fresh ginger; gingerroot; ginger root; fresh gingerroot
+Olives, ripe, canned (small-extra large) | black olives; olives; ripe olives; kalamata olives
+Olives, pickled, canned or bottled, green | green olives; pimento-stuffed olives
+Capers, canned | capers
+
+# --- Fresh herbs ---
+Parsley, fresh | parsley; fresh parsley; flat leaf parsley; italian parsley; flat-leaf parsley; parsley leaves
+Coriander (cilantro) leaves, raw | cilantro; coriander leaves; fresh cilantro; cilantro leaves; fresh coriander
+Basil, fresh | basil; fresh basil; basil leaves; fresh basil leaves
+Chives, raw | chives; fresh chives
+Dill weed, fresh | dill; fresh dill
+Thyme, fresh | thyme; fresh thyme; thyme leaves; fresh thyme leaves
+Rosemary, fresh | rosemary; fresh rosemary
+Spearmint, fresh | mint; fresh mint; mint leaves; fresh mint leaves
+
+# --- Fruit ---
+Lemons, raw, without peel | lemon; lemons
+Limes, raw | lime; limes
+Lemon juice, raw | lemon juice; juice of lemon; fresh lemon juice
+Lime juice, raw | lime juice; juice of lime; fresh lime juice
+Lemon peel, raw | lemon zest; lemon rind; grated lemon rind; lemon peel; zest of lemon
+Orange juice, raw (Includes foods for USDA's Food Distribution Program) | orange juice
+Orange peel, raw | orange zest; orange rind; orange peel
+Oranges, raw, all commercial varieties | orange; oranges
+Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | apple; apples; granny smith apples; granny smith apple; tart apples
+Bananas, raw | banana; bananas; ripe bananas; ripe banana
+Strawberries, raw | strawberries; strawberry
+Blueberries, raw | blueberries; blueberry
+Raspberries, raw | raspberries; raspberry
+Pineapple, raw, all varieties | pineapple; crushed pineapple; pineapple chunks; pineapple tidbits
+Peaches, yellow, raw | peach; peaches
+Pears, raw | pear; pears
+Mangos, raw | mango; mangoes
+Cranberries, raw | cranberries; fresh cranberries
+Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program) | dried cranberries; craisins
+Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program) | raisins; raisin; golden raisins; sultanas
+Nuts, coconut meat, dried (desiccated), sweetened, shredded | coconut; shredded coconut; flaked coconut; sweetened flaked coconut; desiccated coconut; sweetened shredded coconut
+Nuts, coconut milk, canned (liquid expressed from grated meat and water) | coconut milk; light coconut milk; unsweetened coconut milk
+
+# --- Nuts and seeds ---
+Nuts, pecans | pecans; pecan; pecan halves; pecan pieces
+Nuts, walnuts, english | walnuts; walnut; walnut pieces
+Nuts, almonds | almonds; almond; slivered almonds; sliced almonds; blanched almonds
+Nuts, cashew nuts, raw | cashews; cashew nuts; cashew
+Nuts, pine nuts, dried | pine nuts; pignoli
+Peanuts, all types, raw | peanuts; peanut
+Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program) | peanut butter; creamy peanut butter; smooth peanut butter; chunky peanut butter
+Seeds, sesame seeds, whole, dried | sesame seeds; sesame seed; toasted sesame seeds
+
+# --- Meat and fish ---
+Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw | chicken breast; chicken breasts; boneless skinless chicken breast; boneless skinless chicken breasts; boneless chicken breast; skinless chicken breast; chicken breast half; boneless skinless chicken breast half; chicken breast fillet
+Chicken, broilers or fryers, dark meat, thigh, meat only, raw | chicken thighs; chicken thigh; boneless skinless chicken thighs; boneless chicken thighs
+Chicken, broilers or fryers, meat and skin, raw | chicken; whole chicken; broiler-fryer chicken; chicken piece; chicken pieces; roasting chicken
+Chicken, broilers or fryers, meat only, cooked, roasted | cooked chicken; cooked chicken breast; shredded chicken; diced cooked chicken; chicken meat
+Beef, ground, 80% lean meat / 20% fat, raw | ground beef; hamburger; minced beef; beef mince; ground chuck
+Beef, ground, 90% lean meat / 10% fat, raw | lean ground beef; extra lean ground beef
+Pork, fresh, ground, raw | ground pork; pork mince; minced pork
+Turkey, ground, 93% lean, 7% fat, raw | ground turkey; lean ground turkey
+Pork, cured, bacon, unprepared | bacon; bacon strips; thick-cut bacon; bacon slices; smoked bacon
+Ham, sliced, regular (approximately 11% fat) | ham; cooked ham; diced ham; deli ham
+Sausage, Italian, pork, mild, raw | italian sausage; sausage; pork sausage; sweet italian sausage; hot italian sausage
+Fish, salmon, Atlantic, farmed, raw | salmon; salmon fillets; salmon fillet
+Fish, cod, Atlantic, raw | cod; white fish; whitefish; white fish fillets; cod fillets; tilapia fillets; tilapia
+Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program) | tuna; canned tuna; tuna in water
+Crustaceans, shrimp, raw | shrimp; prawns; large shrimp; raw shrimp; medium shrimp; jumbo shrimp
+
+# --- Legumes, tofu ---
+Beans, black, mature seeds, canned, low sodium | black beans
+Beans, kidney, all types, mature seeds, canned | kidney beans; red kidney beans
+Beans, pinto, canned, drained solids | pinto beans
+Beans, great northern, mature seeds, canned | white beans; great northern beans; cannellini beans; navy beans
+Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids | chickpeas; garbanzo beans; chick peas
+Lentils, raw | lentils; red lentils; brown lentils; green lentils
+Tofu, raw, firm, prepared with calcium sulfate | tofu; firm tofu; extra firm tofu
+
+# --- Spices and dried herbs ---
+Spices, pepper, black | pepper; black pepper; ground black pepper; ground pepper; fresh ground black pepper; fresh ground pepper; cracked black pepper; peppercorns; black peppercorns; ground black pepper to taste; pepper to taste; fresh cracked black pepper
+Spices, pepper, white | white pepper; ground white pepper
+Spices, pepper, red or cayenne | cayenne pepper; cayenne; red pepper flakes; crushed red pepper flakes; crushed red pepper; ground red pepper; dried red pepper flakes; chili flakes; red chili flakes
+Spices, cinnamon, ground | cinnamon; ground cinnamon
+Spices, nutmeg, ground | nutmeg; ground nutmeg
+Spices, ginger, ground | ground ginger; dried ginger
+Spices, cumin seed | cumin; ground cumin; cumin seed; cumin seeds
+Spices, coriander seed | ground coriander; coriander; coriander seed; coriander seeds
+Spices, paprika | paprika; smoked paprika; sweet paprika; hungarian paprika
+Spices, chili powder | chili powder
+Spices, curry powder | curry powder
+Spices, turmeric, ground | turmeric; ground turmeric
+Spices, garlic powder | garlic powder; garlic salt; granulated garlic
+Spices, onion powder | onion powder
+Spices, oregano, dried | oregano; dried oregano; dried oregano leaves; oregano leaves
+Spices, thyme, dried | dried thyme; dried thyme leaves
+Spices, basil, dried | dried basil; dried basil leaves
+Spices, rosemary, dried | dried rosemary
+Spices, sage, ground | sage; dried sage; ground sage; rubbed sage
+Spices, parsley, dried | dried parsley; dried parsley flakes; parsley flakes
+Spices, dill weed, dried | dried dill; dried dill weed; dill weed
+Spices, bay leaf | bay leaf; bay leaves; dried bay leaf
+Spices, cloves, ground | cloves; ground cloves; whole cloves
+Spices, allspice, ground | allspice; ground allspice
+Spices, cardamom | cardamom; ground cardamom; cardamom pods
+Spices, fennel seed | fennel seed; fennel seeds
+Spices, poppy seed | poppy seeds; poppy seed
+Spices, mustard seed, ground | dry mustard; mustard powder; ground mustard; mustard seeds; mustard seed
+Spices, celery seed | celery seed; celery salt
+Spices, poultry seasoning | poultry seasoning; italian seasoning; dried italian seasoning; herbes de provence; mixed herbs
+Spices, pumpkin pie spice | pumpkin pie spice
+
+# --- Sauces, condiments, liquids ---
+Soy sauce made from soy and wheat (shoyu) | soy sauce; light soy sauce; low sodium soy sauce; dark soy sauce; tamari; reduced sodium soy sauce; shoyu
+Sauce, worcestershire | worcestershire sauce
+Sauce, fish, ready-to-serve | fish sauce
+Sauce, hoisin, ready-to-serve | hoisin sauce
+Sauce, ready-to-serve, pepper, TABASCO | tabasco sauce; hot sauce; hot pepper sauce; tabasco
+Sauce, hot chile, sriracha | sriracha; sriracha sauce; chili sauce; sweet chili sauce
+Sauce, barbecue | barbecue sauce; bbq sauce
+Sauce, salsa, ready-to-serve | salsa; chunky salsa; picante sauce
+Catsup | ketchup; catsup; tomato ketchup
+Mustard, prepared, yellow | mustard; dijon mustard; yellow mustard; prepared mustard; whole grain mustard; spicy brown mustard; grainy mustard
+Salad dressing, mayonnaise, regular | mayonnaise; mayo; light mayonnaise; reduced-fat mayonnaise
+Vinegar, balsamic | balsamic vinegar
+Vinegar, cider | cider vinegar; apple cider vinegar
+Vinegar, red wine | red wine vinegar; white wine vinegar; sherry vinegar
+Vinegar, distilled | vinegar; white vinegar; distilled white vinegar; rice vinegar; rice wine vinegar
+Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program) | tomato paste
+Jams and preserves | jam; preserves; strawberry jam; raspberry jam; apricot jam; apricot preserves; jelly; marmalade; orange marmalade
+Soup, chicken broth, canned, prepared with equal volume water | chicken broth; low sodium chicken broth; reduced-sodium chicken broth; fat-free chicken broth; chicken bouillon; broth; vegetable broth; vegetable stock
+Soup, stock, chicken, home-prepared | chicken stock; low sodium chicken stock
+Soup, beef broth or bouillon canned, ready-to-serve | beef broth; beef stock; beef bouillon; beef consomme
+Alcoholic beverage, wine, table, white | white wine; dry white wine
+Alcoholic beverage, wine, table, red | red wine; dry red wine
+Alcoholic beverage, beer, regular, all | beer
+Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof | vodka; rum; brandy; whiskey; bourbon; dark rum; tequila; gin; cognac
+Beverages, coffee, brewed, prepared with tap water | coffee; brewed coffee; strong coffee; strong brewed coffee
+
+# --- Chocolate and baking extras ---
+Cocoa, dry powder, unsweetened | cocoa; cocoa powder; unsweetened cocoa powder; unsweetened cocoa; baking cocoa; dutch-processed cocoa
+Candies, semisweet chocolate | semisweet chocolate chips; chocolate chips; semi-sweet chocolate chips; semisweet chocolate; semi-sweet chocolate; dark chocolate; bittersweet chocolate; chocolate chip; milk chocolate chips; mini chocolate chips
+Baking chocolate, unsweetened, squares | unsweetened chocolate; baking chocolate; unsweetened baking chocolate
+Gelatins, dry powder, unsweetened | gelatin; unflavored gelatin; powdered gelatin
+
+# --- Added after the first matching run (frequent lines that were not matched or matched wrongly) ---
+Beef, ground, 80% lean meat / 20% fat, raw | beef; minced beef
+Mollusks, oyster, eastern, wild, raw | oyster; oysters
+Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw | pork chops; pork chop; bone-in pork chops
+Oil, canola | cooking spray; nonstick cooking spray; vegetable oil cooking spray; olive oil flavored cooking spray; non-stick cooking spray; pam
+Barley, pearled, raw | barley; pearl barley
+Cookies, graham crackers, plain or honey (includes cinnamon) | graham cracker crumbs; graham crackers; graham cracker
+Rolls, hamburger or hotdog, plain | hamburger buns; hamburger bun; hot dog buns; buns; burger buns
+Bread, pita, white, enriched | pita bread; pita; pitas
+Alcoholic beverage, wine, cooking | dry sherry; sherry; sherry wine; marsala wine; marsala; cooking wine; mirin
+Apple juice, canned or bottled, unsweetened, without added ascorbic acid | apple juice; apple cider
+Soup, chicken broth cubes, dry | chicken bouillon cubes; chicken bouillon cube; chicken bouillon granules
+Soup, beef broth, cubed, dry | beef bouillon cubes; beef bouillon cube; beef bouillon granules; bouillon cubes; bouillon cube
+Dessert topping, semi solid, frozen | cool whip; whipped topping; frozen whipped topping
+Salad dressing, mayonnaise type, regular, with salt | miracle whip
+Pie crust, refrigerated, regular, unbaked | pie crust; pie shell; unbaked pie shell; deep dish pie shell; refrigerated pie crust; pastry for single-crust pie
+Pie Crust, Cookie-type, Graham Cracker, Ready Crust | graham cracker crust; graham cracker pie crust
+Spices, anise seed | star anise; anise seed; aniseed
+Spices, turmeric, ground | turmeric powder
+Spices, cinnamon, ground | cinnamon stick; cinnamon sticks
+Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw | boneless skinless chicken breast halves; chicken breast halves; boneless chicken breast halves
+Spices, curry powder | garam masala
+Spices, poultry seasoning | old bay seasoning; cajun seasoning; creole seasoning; taco seasoning
+# There is no almond extract in SR Legacy; vanilla extract is the closest (also an alcohol-based extract, used by the teaspoon).
+Vanilla extract | almond extract; vanilla essence; peppermint extract; lemon extract; rum extract
+Spices, saffron | saffron; saffron threads
