@@ -34,3 +34,21 @@ Requirements: Java 21, Docker Desktop.
 The app runs on port **8081** because 8080 is used by the local Oracle database.
 
 Stop the database with `docker compose down` (the data is kept).
+
+## Datasets
+
+The datasets are not stored in Git (`data/` is ignored). Download them into `data/`:
+
+| Dataset | Where | Put it in | License |
+|---|---|---|---|
+| USDA FoodData Central – SR Legacy (CSV) | https://fdc.nal.usda.gov/download-datasets | `data/usda/FoodData_Central_sr_legacy_food_csv_2018-04/` | Public domain |
+| Food.com Recipes and Reviews (`recipes.csv`) | https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews | `data/recipes.csv` | CC0 |
+| RecipeNLG (`RecipeNLG_dataset.csv`) | https://www.kaggle.com/datasets/paultimothymooney/recipenlg (mirror of https://recipenlg.cs.put.poznan.pl/) | `data/RecipeNLG_dataset.csv` | Non-commercial research and education |
+
+Then run the import (from `backend/`, with the database running):
+
+```
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=import
+```
+
+The import can be run again safely; existing foods are skipped.

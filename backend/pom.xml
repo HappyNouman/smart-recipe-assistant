@@ -41,6 +41,12 @@
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
+		<!-- Reads the dataset CSV files (quoted fields, commas inside text) -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-csv</artifactId>
+			<version>1.14.1</version>
+		</dependency>
 
 		<dependency>
 			<groupId>org.postgresql</groupId>
