@@ -1,5 +1,6 @@
 package cz.vut.fit.recipeassistant.recipe;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +43,8 @@ public class Recipe {
 	@Column(nullable = false)
 	private int servings;
 
-	private Integer prepTimeMin;
+	/** Preparation + cooking time in minutes. */
+	private Integer totalTimeMin;
 
 	@Column(length = 50)
 	private String cuisine;
@@ -51,7 +53,15 @@ public class Recipe {
 	@Column(nullable = false, length = 50)
 	private String sourceDataset;
 
+	/** ID of the recipe in the source dataset, e.g. the Food.com recipe ID. */
+	@Column(length = 50)
+	private String sourceRef;
+
 	private String sourceUrl;
+
+	/** Calories per serving published by the source; used only to check our own calculation. */
+	@Column(precision = 8, scale = 2)
+	private BigDecimal sourceKcalPerServing;
 
 	@CreationTimestamp
 	@Column(nullable = false, updatable = false)
@@ -105,12 +115,28 @@ public class Recipe {
 		return servings;
 	}
 
-	public Integer getPrepTimeMin() {
-		return prepTimeMin;
+	public Integer getTotalTimeMin() {
+		return totalTimeMin;
 	}
 
-	public void setPrepTimeMin(Integer prepTimeMin) {
-		this.prepTimeMin = prepTimeMin;
+	public void setTotalTimeMin(Integer totalTimeMin) {
+		this.totalTimeMin = totalTimeMin;
+	}
+
+	public String getSourceRef() {
+		return sourceRef;
+	}
+
+	public void setSourceRef(String sourceRef) {
+		this.sourceRef = sourceRef;
+	}
+
+	public BigDecimal getSourceKcalPerServing() {
+		return sourceKcalPerServing;
+	}
+
+	public void setSourceKcalPerServing(BigDecimal sourceKcalPerServing) {
+		this.sourceKcalPerServing = sourceKcalPerServing;
 	}
 
 	public String getCuisine() {

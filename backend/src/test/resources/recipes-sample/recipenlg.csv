@@ -1,0 +1,6 @@
+,title,ingredients,directions,link,source,NER
+0,Cookbook Cake,"[""1 c. sugar"", ""2 eggs""]","[""Mix.""]",www.cookbooks.com/Recipe-Details.aspx?id=1,Gathered,"[]"
+1,Biryani,"[""1 tablespoon saffron"", ""4 teaspoons milk, warm"", ""  "", ""salt""]","[""Soak saffron in milk."", ""Cook at 275° for 1 hour.""]",www.food.com/recipe/test-biryani-99000001,Recipes1M,"[]"
+2,No Servings,"[""1 c. x"", ""2 y""]","[""Do.""]",www.food.com/recipe/no-servings-99000003,Recipes1M,"[]"
+3,Unknown,"[""1 c. a"", ""1 b""]","[""Do.""]",www.food.com/recipe/unknown-99000009,Recipes1M,"[]"
+4,Simple Bread,"[""2 cups flour"", ""1 cup water""]","[""Mix."", ""Bake.""]",www.food.com/recipe/simple-bread-99000002,Recipes1M,"[]"

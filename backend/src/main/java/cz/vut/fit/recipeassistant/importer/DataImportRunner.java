@@ -20,17 +20,32 @@ import org.springframework.stereotype.Component;
 public class DataImportRunner implements ApplicationRunner {
 
 	private final UsdaImporter usdaImporter;
+	private final RecipeImporter recipeImporter;
 	private final String usdaFolder;
+	private final String foodComFile;
+	private final String recipeNlgFile;
+	private final int recipesLimit;
 
-	public DataImportRunner(UsdaImporter usdaImporter, @Value("${import.usda-folder:}") String usdaFolder) {
+	public DataImportRunner(UsdaImporter usdaImporter, RecipeImporter recipeImporter,
+			@Value("${import.usda-folder:}") String usdaFolder,
+			@Value("${import.foodcom-file:}") String foodComFile,
+			@Value("${import.recipenlg-file:}") String recipeNlgFile,
+			@Value("${import.recipes-limit:10000}") int recipesLimit) {
 		this.usdaImporter = usdaImporter;
+		this.recipeImporter = recipeImporter;
 		this.usdaFolder = usdaFolder;
+		this.foodComFile = foodComFile;
+		this.recipeNlgFile = recipeNlgFile;
+		this.recipesLimit = recipesLimit;
 	}
 
 	@Override
 	public void run(ApplicationArguments args) throws Exception {
 		if (!usdaFolder.isBlank()) {
 			usdaImporter.importFrom(Path.of(usdaFolder));
+		}
+		if (!foodComFile.isBlank() && !recipeNlgFile.isBlank()) {
+			recipeImporter.importFrom(Path.of(foodComFile), Path.of(recipeNlgFile), recipesLimit);
 		}
 	}
 }
