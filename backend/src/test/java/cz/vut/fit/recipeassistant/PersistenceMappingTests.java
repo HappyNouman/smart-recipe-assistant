@@ -62,8 +62,8 @@ class PersistenceMappingTests {
 
 	@Test
 	void savesRecipeWithIngredientsAndTags() {
-		Unit gram = unitRepository.save(new Unit("test-g", UnitType.MASS, BigDecimal.ONE));
-		Unit cup = unitRepository.save(new Unit("test-cup", UnitType.VOLUME, null));
+		Unit gram = unitRepository.save(Unit.mass("test-g", BigDecimal.ONE));
+		Unit cup = unitRepository.save(Unit.volume("test-cup", new BigDecimal("236.5882")));
 		Food flour = foodRepository.save(new Food("Wheat flour", "TEST", "flour-1",
 				new BigDecimal("364"), new BigDecimal("10.3"), new BigDecimal("76.3"), new BigDecimal("1.0")));
 		foodPortionRepository.save(new FoodPortion(flour, cup, BigDecimal.ONE, new BigDecimal("125")));
@@ -100,6 +100,19 @@ class PersistenceMappingTests {
 		assertThat(foodPortionRepository.findByFood(flour)).singleElement()
 				.satisfies(portion -> assertThat(portion.getGrams()).isEqualByComparingTo("125"));
 		assertThat(gram.getToGrams()).isEqualByComparingTo("1");
+	}
+
+	@Test
+	void standardUnitsAreSeeded() {
+		Unit tbsp = unitRepository.findByName("tbsp").orElseThrow();
+		assertThat(tbsp.getType()).isEqualTo(UnitType.VOLUME);
+		assertThat(tbsp.getToMl()).isEqualByComparingTo("14.7868");
+		assertThat(tbsp.getToGrams()).isNull();
+
+		Unit pound = unitRepository.findByName("lb").orElseThrow();
+		assertThat(pound.getToGrams()).isEqualByComparingTo("453.5924");
+
+		assertThat(unitRepository.findByName("clove").orElseThrow().getType()).isEqualTo(UnitType.COUNT);
 	}
 
 	@Test
