@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  Source of the database diagrams in docs/. The tables below must match the Flyway
+  migrations in backend/src/main/resources/db/migration. After a schema change, edit the
+  TABLES / VARIANTS data here and run docs/schema/render.ps1 to update the PNG files.
+  Open with ?v=winter or ?v=summer.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Database Schema</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #FFFFFF; overflow: hidden; }
+  svg { display: block; font-family: 'Segoe UI', Arial, sans-serif; }
+</style>
+</head>
+<body>
+<script>
+const TW = 500, HDR = 60, ROW = 40;
+const BLUE = '#1F4E79', GREEN = '#2E7D32';
+
+// [name, type, key, options]; options.summer = column added in the summer semester
+const TABLES = {
+  users: [
+    ['id', 'BIGSERIAL', 'PK'], ['email', 'VARCHAR(255) UNIQUE'], ['password_hash', 'VARCHAR(255)'],
+    ['name', 'VARCHAR(100)'], ['daily_kcal_goal', 'INT'], ['diet_type', 'VARCHAR(30)'], ['created_at', 'TIMESTAMP']],
+  favorites: [
+    ['user_id', 'BIGINT', 'PK FK'], ['recipe_id', 'BIGINT', 'PK FK'], ['created_at', 'TIMESTAMP']],
+  recipes: [
+    ['id', 'BIGSERIAL', 'PK'], ['title', 'VARCHAR(255)'], ['instructions', 'TEXT'], ['servings', 'INT'],
+    ['total_time_min', 'INT'], ['cuisine', 'VARCHAR(50)'], ['source_dataset', 'VARCHAR(50)'],
+    ['source_ref', 'VARCHAR(50)'], ['source_url', 'TEXT'], ['source_kcal_per_serving', 'NUMERIC'],
+    ['embedding', 'VECTOR(768)', '', { summer: true }], ['created_at', 'TIMESTAMP']],
+  recipe_tags: [['recipe_id', 'BIGINT', 'PK FK'], ['tag_id', 'BIGINT', 'PK FK']],
+  tags: [['id', 'BIGSERIAL', 'PK'], ['name', 'VARCHAR(50)'], ['type', 'VARCHAR(20)']],
+  recipe_ingredients: [
+    ['id', 'BIGSERIAL', 'PK'], ['recipe_id', 'BIGINT', 'FK'], ['food_id', 'BIGINT NULL', 'FK'],
+    ['unit_id', 'BIGINT NULL', 'FK'], ['quantity', 'NUMERIC'], ['grams', 'NUMERIC'], ['raw_text', 'TEXT'],
+    ['match_confidence', 'REAL']],
+  units: [
+    ['id', 'BIGSERIAL', 'PK'], ['name', 'VARCHAR(30)'], ['type', 'VARCHAR(10)'], ['to_grams', 'NUMERIC'],
+    ['to_ml', 'NUMERIC']],
+  foods: [
+    ['id', 'BIGSERIAL', 'PK'], ['name', 'VARCHAR(255)'], ['source', 'VARCHAR(20)'], ['source_ref', 'VARCHAR(50)'],
+    ['kcal_per_100g', 'NUMERIC'], ['protein_g', 'NUMERIC'], ['carbs_g', 'NUMERIC'], ['fat_g', 'NUMERIC'],
+    ['fiber_g', 'NUMERIC'], ['sugar_g', 'NUMERIC']],
+  food_portions: [
+    ['id', 'BIGSERIAL', 'PK'], ['food_id', 'BIGINT', 'FK'], ['unit_id', 'BIGINT', 'FK'], ['amount', 'NUMERIC'],
+    ['grams', 'NUMERIC']],
+  // Summer semester (planned, not in the migrations yet)
+  meal_plans: [['id', 'BIGSERIAL', 'PK'], ['user_id', 'BIGINT', 'FK'], ['week_start', 'DATE'], ['created_at', 'TIMESTAMP']],
+  meal_plan_items: [
+    ['id', 'BIGSERIAL', 'PK'], ['meal_plan_id', 'BIGINT', 'FK'], ['recipe_id', 'BIGINT', 'FK'],
+    ['day_of_week', 'SMALLINT'], ['meal_type', 'VARCHAR(20)'], ['servings', 'NUMERIC']],
+  assistant_queries: [
+    ['id', 'BIGSERIAL', 'PK'], ['user_id', 'BIGINT', 'FK'], ['question', 'TEXT'], ['answer', 'TEXT'],
+    ['response_ms', 'INT'], ['created_at', 'TIMESTAMP']],
+};
+const SUMMER_TABLES = new Set(['meal_plans', 'meal_plan_items', 'assistant_queries']);
+
+// rels: [one table, one column, many table, many column, elbow x (optional)]
+const VARIANTS = {
+  winter: {
+    title: 'Winter Semester – Database Schema',
+    subtitle: 'Smart Recipe & Meal Planning Assistant · PostgreSQL · 9 tables · migrations V1–V5',
+    width: 1860, height: 1950, legend: [70, 1340],
+    at: {
+      users: [70, 220], favorites: [70, 720], recipes: [680, 220], recipe_tags: [1290, 220], tags: [1290, 470],
+      recipe_ingredients: [680, 840], units: [1290, 840], foods: [680, 1380], food_portions: [1290, 1380]},
+    rels: [
+      ['users', 'id', 'favorites', 'user_id'], ['recipes', 'id', 'favorites', 'recipe_id'],
+      ['recipes', 'id', 'recipe_tags', 'recipe_id'], ['tags', 'id', 'recipe_tags', 'tag_id'],
+      ['recipes', 'id', 'recipe_ingredients', 'recipe_id'], ['units', 'id', 'recipe_ingredients', 'unit_id'],
+      ['foods', 'id', 'recipe_ingredients', 'food_id'], ['foods', 'id', 'food_portions', 'food_id'],
+      ['units', 'id', 'food_portions', 'unit_id']],
+  },
+  summer: {
+    title: 'Summer Semester – Complete Database Schema',
+    subtitle: 'Smart Recipe & Meal Planning Assistant · PostgreSQL + pgvector · 12 tables (green = added in summer semester)',
+    width: 2940, height: 1970, legend: [60, 1200], summer: true,
+    at: {
+      users: [60, 200], meal_plans: [640, 200], meal_plan_items: [1220, 200], recipes: [1800, 200],
+      recipe_tags: [2380, 200], tags: [2380, 450], assistant_queries: [60, 760], favorites: [640, 760],
+      recipe_ingredients: [1800, 860], units: [2380, 860], foods: [1800, 1400], food_portions: [2380, 1400]},
+    rels: [
+      ['users', 'id', 'meal_plans', 'user_id'], ['users', 'diet_type', 'favorites', 'user_id'],
+      ['users', 'id', 'assistant_queries', 'user_id'], ['meal_plans', 'id', 'meal_plan_items', 'meal_plan_id'],
+      ['recipes', 'id', 'meal_plan_items', 'recipe_id'], ['recipes', 'source_kcal_per_serving', 'favorites', 'recipe_id'],
+      ['recipes', 'id', 'recipe_tags', 'recipe_id'], ['tags', 'id', 'recipe_tags', 'tag_id'],
+      ['recipes', 'id', 'recipe_ingredients', 'recipe_id'], ['units', 'id', 'recipe_ingredients', 'unit_id'],
+      ['foods', 'id', 'recipe_ingredients', 'food_id'], ['foods', 'id', 'food_portions', 'food_id'],
+      ['units', 'id', 'food_portions', 'unit_id']],
+  },
+};
+
+const name = new URLSearchParams(location.search).get('v') || 'winter';
+const V = VARIANTS[name];
+const out = [];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const text = (x, y, s, attrs) => out.push(`<text x="${x}" y="${y}" ${attrs}>${esc(s)}</text>`);
+
+function columns(t) {
+  return TABLES[t].filter(c => V.summer || !(c[3] && c[3].summer));
+}
+function box(t) {
+  const [x, y] = V.at[t];
+  return { x, y, w: TW, h: HDR + columns(t).length * ROW };
+}
+function rowY(t, col) {
+  const i = columns(t).findIndex(c => c[0] === col);
+  if (i < 0) throw new Error(`${t}.${col} not found`);
+  return box(t).y + HDR + i * ROW + ROW / 2;
+}
+
+function drawRel([one, oneCol, many, manyCol, mx]) {
+  const a = box(one), b = box(many);
+  const label = (x, y, s, anchor) => text(x, y, s, `font-size="20" font-weight="bold" fill="#C00000" text-anchor="${anchor}"`);
+  let d;
+  if (a.x === b.x) { // same column: vertical line between the boxes
+    const cx = a.x + TW / 2, down = a.y < b.y;
+    const y1 = down ? a.y + a.h : a.y, y2 = down ? b.y : b.y + b.h;
+    d = `M${cx},${y1} V${y2}`;
+    label(cx + 10, down ? y1 + 26 : y1 - 10, '1', 'start');
+    label(cx + 10, down ? y2 - 10 : y2 + 26, 'N', 'start');
+  } else {
+    const right = a.x < b.x;
+    const x1 = right ? a.x + TW : a.x, x2 = right ? b.x : b.x + TW;
+    const y1 = rowY(one, oneCol), y2 = rowY(many, manyCol);
+    const xm = mx ?? (x1 + x2) / 2;
+    d = `M${x1},${y1} H${xm} V${y2} H${x2}`;
+    const s = right ? 1 : -1;
+    label(x1 + s * 10, y1 - 8, '1', right ? 'start' : 'end');
+    label(x2 - s * 10, y2 - 8, 'N', right ? 'end' : 'start');
+  }
+  out.unshift(`<path d="${d}" fill="none" stroke="#7F7F7F" stroke-width="2.5"/>`);
+}
+
+function drawTable(t) {
+  const { x, y, w, h } = box(t);
+  const color = SUMMER_TABLES.has(t) ? GREEN : BLUE;
+  out.push(`<clipPath id="c-${t}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></clipPath>`);
+  out.push(`<rect x="${x + 3}" y="${y + 4}" width="${w}" height="${h}" rx="8" fill="#000" opacity="0.08"/>`);
+  out.push(`<g clip-path="url(#c-${t})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF"/>`);
+  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${HDR}" fill="${color}"/>`);
+  columns(t).forEach(([col, type, key = '', opt = {}], i) => {
+    const ry = y + HDR + i * ROW, cy = ry + ROW / 2 + 7;
+    const fill = opt.summer && V.summer ? '#E8F5E9' : (i % 2 ? '#F4F7FA' : '#FFFFFF');
+    out.push(`<rect x="${x}" y="${ry}" width="${w}" height="${ROW}" fill="${fill}"/>`);
+    if (key) text(x + 14, cy, key, `font-size="16" font-weight="bold" fill="${key.startsWith('PK') ? '#B8860B' : '#44546A'}"`);
+    const pk = key.startsWith('PK');
+    text(x + 90, cy, col, `font-size="21" fill="${opt.summer ? GREEN : '#222222'}"${pk ? ' font-weight="bold"' : ''}`);
+    text(x + w - 16, cy, type, `font-size="17" fill="${opt.summer ? GREEN : '#7F7F7F'}" text-anchor="end"`);
+  });
+  out.push('</g>');
+  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${color}" stroke-width="2"/>`);
+  text(x + w / 2, y + 40, t, 'font-size="26" font-weight="bold" fill="#FFFFFF" text-anchor="middle"');
+}
+
+function drawLegend([x, y]) {
+  text(x, y, 'Legend', `font-size="22" font-weight="bold" fill="${BLUE}"`);
+  const items = [['swatch', BLUE, 'Winter semester tables']];
+  if (V.summer) items.push(['swatch', GREEN, 'Added in summer semester']);
+  items.push(['PK', '#B8860B', 'primary key'], ['FK', '#44546A', 'foreign key'], ['rel', '', 'one-to-many']);
+  items.forEach(([kind, color, label], i) => {
+    const ly = y + 46 + i * 46;
+    if (kind === 'swatch') out.push(`<rect x="${x}" y="${ly - 20}" width="28" height="26" rx="4" fill="${color}"/>`);
+    else if (kind === 'rel') {
+      text(x, ly, '1', 'font-size="20" font-weight="bold" fill="#C00000"');
+      out.push(`<path d="M${x + 22},${ly - 7} H${x + 96}" stroke="#7F7F7F" stroke-width="2.5"/>`);
+      text(x + 106, ly, 'N', 'font-size="20" font-weight="bold" fill="#C00000"');
+      text(x + 140, ly, label, 'font-size="21" fill="#222222"');
+      return;
+    } else text(x, ly, kind, `font-size="17" font-weight="bold" fill="${color}"`);
+    text(x + 44, ly, label, 'font-size="21" fill="#222222"');
+  });
+}
+
+Object.keys(V.at).forEach(drawTable);
+V.rels.forEach(drawRel);
+drawLegend(V.legend);
+const left = Object.values(V.at)[0][0];
+document.body.innerHTML =
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${V.width}" height="${V.height}" viewBox="0 0 ${V.width} ${V.height}">` +
+  `<rect width="100%" height="100%" fill="#FFFFFF"/>` +
+  `<text x="${left}" y="82" font-size="46" font-weight="bold" fill="${BLUE}">${esc(V.title)}</text>` +
+  `<text x="${left}" y="130" font-size="24" fill="#595959">${esc(V.subtitle)}</text>` +
+  out.join('\n') + '</svg>';
+</script>
+</body>
+</html>

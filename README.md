@@ -13,7 +13,7 @@ a language model with RAG is added in the summer semester.
 |---|---|
 | `backend/` | Spring Boot application (Java 21) |
 | `frontend/` | Angular + Bootstrap (later) |
-| `docs/` | Proposal and database diagrams |
+| `docs/` | Proposal and database diagrams (generated from `docs/schema/schema.html` by `docs/schema/render.ps1`) |
 | `compose.yaml` | Local PostgreSQL 17 + pgvector database |
 
 ## Running locally
